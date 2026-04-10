@@ -1,0 +1,194 @@
+/*
+ * DESIGN PHILOSOPHY: "Dark Luxury Barber"
+ * Movement: High-end dark barbershop aesthetic
+ * Colors: Deep charcoal (#0D0D0D), dark graphite (#1C1C1C), gold accent (#C9A96E), cream (#F5F0E8)
+ * Typography: Cormorant Garamond (headings, italic elegance) + Jost (body, navigation)
+ * Principles: Full-bleed sections, dramatic contrast, gold line dividers, grain texture overlays
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Ensure Lithuanian characters render correctly with latin-ext fonts */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/jost/v18/92zPtBhPNqw79Ij1E865zBUv7myjJAVGPokMmuTl.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(0.09 0.005 60);
+  --foreground: oklch(0.94 0.008 65);
+  --card: oklch(0.12 0.005 60);
+  --card-foreground: oklch(0.94 0.008 65);
+  --popover: oklch(0.12 0.005 60);
+  --popover-foreground: oklch(0.94 0.008 65);
+  --primary: oklch(0.73 0.08 65);
+  --primary-foreground: oklch(0.09 0.005 60);
+  --secondary: oklch(0.16 0.005 60);
+  --secondary-foreground: oklch(0.85 0.008 65);
+  --muted: oklch(0.16 0.005 60);
+  --muted-foreground: oklch(0.6 0.01 65);
+  --accent: oklch(0.73 0.08 65);
+  --accent-foreground: oklch(0.09 0.005 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.25 0.008 65);
+  --input: oklch(0.18 0.005 60);
+  --ring: oklch(0.73 0.08 65);
+  --gold: oklch(0.73 0.08 65);
+  --cream: oklch(0.94 0.015 75);
+  --sidebar: oklch(0.12 0.005 60);
+  --sidebar-foreground: oklch(0.94 0.008 65);
+  --sidebar-primary: oklch(0.73 0.08 65);
+  --sidebar-primary-foreground: oklch(0.09 0.005 60);
+  --sidebar-accent: oklch(0.16 0.005 60);
+  --sidebar-accent-foreground: oklch(0.94 0.008 65);
+  --sidebar-border: oklch(0.25 0.008 65);
+  --sidebar-ring: oklch(0.73 0.08 65);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    overflow-x: hidden;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Jost', system-ui, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 4rem;
+      padding-right: 4rem;
+      max-width: 1400px;
+    }
+  }
+
+  /* Gold divider line */
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.73 0.08 65), transparent);
+  }
+
+  /* Display font utility */
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  /* Grain texture overlay */
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Booking iframe - invert on mobile to match dark theme */
+  .booking-iframe {
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .booking-iframe {
+      filter: invert(1) hue-rotate(180deg);
+    }
+    /* Re-invert images inside so they look normal */
+    .booking-iframe-wrapper {
+      background: #0D0D0D;
+    }
+  }
+
+  /* Section label style */
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: oklch(0.73 0.08 65);
+  }
+}
