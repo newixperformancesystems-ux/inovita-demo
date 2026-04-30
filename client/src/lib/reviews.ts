@@ -46,6 +46,22 @@ const defaultReviews: Review[] = [
     date: '2026-02-16',
     approved: true,
   },
+  {
+    id: '5',
+    name: 'Gabrielė P.',
+    rating: 5,
+    text: 'Pirmą kartą išėjau iš kirpyklos tikrai patenkinta savo kirpimu. Meistrė įsiklausė ko noriu, paaiškino kas labiausiai tiks veido formai ir nepagailėjo laiko. Plaukai puikiai krenta net ir po savaitės.',
+    date: '2026-02-09',
+    approved: true,
+  },
+  {
+    id: '6',
+    name: 'Justina M.',
+    rating: 5,
+    text: 'Atėjau dažytis ir kirptis prieš svarbų renginį – rezultatas viršijo lūkesčius. Spalva tiksliai tokia, kokios norėjau, o aptarnavimas tikrai jaukus. Rekomenduoju visoms merginoms!',
+    date: '2026-02-04',
+    approved: true,
+  },
 ];
 
 function initReviews(): void {
