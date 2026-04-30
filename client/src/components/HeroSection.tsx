@@ -73,7 +73,7 @@ export default function HeroSection() {
             }`}
           >
             <button
-              onClick={() => scrollTo('#rezervacija')}
+              onClick={() => scrollTo('#kontaktai')}
               className="px-8 py-4 bg-[#C9A96E] text-[#0D0D0D] text-sm font-medium tracking-[0.2em] uppercase hover:bg-[#E0C088] transition-all duration-300 hover:shadow-[0_0_30px_rgba(201,169,110,0.3)]"
             >
               Rezervuoti vizitą

@@ -39,7 +39,6 @@ export default function Footer() {
             <h4 className="section-label mb-6">Navigacija</h4>
             <nav className="space-y-3">
               {[
-                { label: 'Rezervacija', href: '#rezervacija' },
                 { label: 'Paslaugos', href: '#paslaugos' },
                 { label: 'Galerija', href: '#galerija' },
                 { label: 'Kainos', href: '#kainos' },
@@ -71,7 +70,7 @@ export default function Footer() {
             </div>
             <div className="mt-8">
               <button
-                onClick={() => scrollTo('#rezervacija')}
+                onClick={() => scrollTo('#kontaktai')}
                 className="px-6 py-3 border border-[#C9A96E]/40 text-[#C9A96E] text-xs font-medium tracking-[0.2em] uppercase hover:bg-[#C9A96E] hover:text-[#0D0D0D] transition-all duration-300"
               >
                 Rezervuoti vizitą
