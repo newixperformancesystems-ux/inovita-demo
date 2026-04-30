@@ -8,7 +8,6 @@ import { useState, useEffect } from 'react';
 
 const navLinks = [
   { label: 'Pagrindinis', href: '#hero' },
-  { label: 'Rezervacija', href: '#rezervacija' },
   { label: 'Paslaugos', href: '#paslaugos' },
   { label: 'Galerija', href: '#galerija' },
   { label: 'Kainos', href: '#kainos' },
@@ -64,7 +63,7 @@ export default function Navbar() {
 
         {/* CTA button */}
         <button
-          onClick={() => handleNav('#rezervacija')}
+          onClick={() => handleNav('#kontaktai')}
           className="hidden lg:block px-6 py-2.5 border border-[#C9A96E] text-[#C9A96E] text-xs font-medium tracking-[0.2em] uppercase hover:bg-[#C9A96E] hover:text-[#0D0D0D] transition-all duration-300"
         >
           Rezervuoti
@@ -96,7 +95,7 @@ export default function Navbar() {
               </button>
             ))}
             <button
-              onClick={() => handleNav('#rezervacija')}
+              onClick={() => handleNav('#kontaktai')}
               className="mt-2 px-6 py-3 border border-[#C9A96E] text-[#C9A96E] text-xs font-medium tracking-[0.2em] uppercase hover:bg-[#C9A96E] hover:text-[#0D0D0D] transition-all duration-300 text-center"
             >
               Rezervuoti vizitą
