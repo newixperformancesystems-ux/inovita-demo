@@ -10,7 +10,7 @@ export interface Review {
   approved: boolean;
 }
 
-const STORAGE_KEY = 'kirpykla_reviews';
+const STORAGE_KEY = 'kirpykla_reviews_v2';
 const ADMIN_KEY = 'kirpykla_admin';
 
 const defaultReviews: Review[] = [
